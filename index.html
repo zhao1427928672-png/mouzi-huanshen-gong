@@ -1,0 +1,2153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>《眸子还神功》阅读研究报告</title>
+
+    <!-- ===========================================
+         FONTS: Cormorant Garamond (serif display) + DM Sans (sans body)
+         Chosen for traditional Chinese medicine / qigong aesthetic
+         =========================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,700&display=swap"
+        rel="stylesheet"
+    />
+
+    <style>
+        /* ===========================================
+           CSS CUSTOM PROPERTIES — "Ink & Amber" Theme
+           Inspired by Chinese ink-wash painting + warm amber
+           Aesthetic: Dark, elegant, warm, literary, meditative
+           =========================================== */
+        :root {
+            /* === Colors === */
+            --bg-primary: #0d0d0d;
+            --bg-secondary: #1a1410;
+            --bg-card: #1e1814;
+            --text-primary: #e8e4df;
+            --text-secondary: #9a9590;
+            --text-muted: #6b5a4a;
+            --accent-gold: #c9a84c;
+            --accent-gold-dim: rgba(201, 168, 76, 0.3);
+            --accent-warm: #d4a574;
+            --accent-terracotta: #c97d4c;
+            --accent-pink: #e8b4b8;
+            --accent-green: #7a9a7a;
+            --border-subtle: rgba(232, 228, 223, 0.08);
+            --border-gold: rgba(201, 168, 76, 0.2);
+
+            /* === Typography === */
+            --font-display: "Cormorant Garamond", Georgia, serif;
+            --font-body: "DM Sans", "PingFang SC", "Microsoft YaHei", sans-serif;
+            --title-size: clamp(1.75rem, 5vw, 4rem);
+            --title-weight: 700;
+            --h2-size: clamp(1.25rem, 3.5vw, 2.5rem);
+            --h3-size: clamp(1rem, 2.5vw, 1.75rem);
+            --body-size: clamp(0.75rem, 1.3vw, 1.05rem);
+            --small-size: clamp(0.65rem, 1vw, 0.85rem);
+            --stat-size: clamp(2.5rem, 8vw, 6rem);
+
+            /* === Spacing === */
+            --slide-padding: clamp(1.5rem, 4vw, 4rem);
+            --content-gap: clamp(0.5rem, 2vw, 1.5rem);
+            --element-gap: clamp(0.25rem, 1vw, 0.75rem);
+
+            /* === Animation === */
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+            --duration-normal: 0.7s;
+            --duration-slow: 1.2s;
+        }
+
+        /* ===========================================
+           RESET
+           =========================================== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ===========================================
+           VIEWPORT FITTING: MANDATORY BASE STYLES
+           Include this ENTIRE section in every presentation.
+           These styles ensure slides fit exactly in the viewport.
+           =========================================== */
+
+        /* 1. Lock html/body to viewport */
+        html,
+        body {
+            height: 100%;
+            overflow-x: hidden;
+        }
+
+        html {
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+
+        /* 2. Each slide = exact viewport height */
+        .slide {
+            width: 100vw;
+            height: 100vh;
+            height: 100dvh;
+            /* Dynamic viewport height for mobile browsers */
+            overflow: hidden;
+            /* CRITICAL: Prevent ANY overflow */
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: var(--bg-primary);
+        }
+
+        /* 3. Content container with flex for centering */
+        .slide-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            max-height: 100%;
+            overflow: hidden;
+            /* Double-protection against overflow */
+            padding: var(--slide-padding);
+        }
+
+        /* 4. ALL typography uses clamp() for responsive scaling */
+        /* Already defined in :root above */
+
+        /* 5. Cards/containers use viewport-relative max sizes */
+        .card,
+        .container,
+        .content-box {
+            max-width: min(90vw, 1000px);
+            max-height: min(80vh, 700px);
+        }
+
+        /* 6. Lists auto-scale with viewport */
+        .feature-list,
+        .bullet-list {
+            gap: clamp(0.4rem, 1vh, 1rem);
+        }
+
+        .feature-list li,
+        .bullet-list li {
+            font-size: var(--body-size);
+            line-height: 1.4;
+        }
+
+        /* 7. Grids adapt to available space */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: clamp(0.5rem, 1.5vw, 1rem);
+        }
+
+        /* 8. Images constrained to viewport */
+        img,
+        .image-container {
+            max-width: 100%;
+            max-height: min(50vh, 400px);
+            object-fit: contain;
+        }
+
+        /* ===========================================
+           RESPONSIVE BREAKPOINTS
+           =========================================== */
+
+        /* Short viewports (< 700px height) */
+        @media (max-height: 700px) {
+            :root {
+                --slide-padding: clamp(0.75rem, 3vw, 2rem);
+                --content-gap: clamp(0.4rem, 1.5vw, 1rem);
+                --title-size: clamp(1.25rem, 4.5vw, 2.5rem);
+                --h2-size: clamp(1rem, 3vw, 1.75rem);
+            }
+        }
+
+        /* Very short viewports (< 600px height) */
+        @media (max-height: 600px) {
+            :root {
+                --slide-padding: clamp(0.5rem, 2.5vw, 1.5rem);
+                --content-gap: clamp(0.3rem, 1vw, 0.75rem);
+                --title-size: clamp(1.1rem, 4vw, 2rem);
+                --body-size: clamp(0.7rem, 1.2vw, 0.95rem);
+            }
+
+            .nav-dots,
+            .keyboard-hint,
+            .decorative {
+                display: none;
+            }
+        }
+
+        /* Extremely short (landscape phones, < 500px height) */
+        @media (max-height: 500px) {
+            :root {
+                --slide-padding: clamp(0.4rem, 2vw, 1rem);
+                --title-size: clamp(1rem, 3.5vw, 1.5rem);
+                --h2-size: clamp(0.9rem, 2.5vw, 1.25rem);
+                --body-size: clamp(0.65rem, 1vw, 0.85rem);
+            }
+        }
+
+        /* Narrow viewports (< 600px width) */
+        @media (max-width: 600px) {
+            :root {
+                --title-size: clamp(1.25rem, 7vw, 2.5rem);
+            }
+            .grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===========================================
+           REDUCED MOTION
+           Respect user preferences
+           =========================================== */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.2s !important;
+            }
+            html {
+                scroll-behavior: auto;
+            }
+        }
+
+        /* ===========================================
+           THEME-SPECIFIC STYLES — "Ink & Amber"
+           =========================================== */
+
+        /* --- Background Gradient Mesh --- */
+        .slide {
+            background:
+                radial-gradient(ellipse at 15% 85%, rgba(201, 168, 76, 0.06) 0%, transparent 55%),
+                radial-gradient(ellipse at 85% 15%, rgba(212, 165, 116, 0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 50%, rgba(26, 20, 16, 0.5) 0%, transparent 70%),
+                var(--bg-primary);
+        }
+
+        /* --- Decorative accent line (left edge) --- */
+        .slide::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 10%;
+            bottom: 10%;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--accent-gold-dim), transparent);
+            opacity: 0.4;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* --- Decorative vertical accent (right edge, subtle) --- */
+        .slide::after {
+            content: "";
+            position: absolute;
+            right: clamp(1.5rem, 4vw, 4rem);
+            top: 15%;
+            bottom: 15%;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, rgba(201, 168, 76, 0.08), transparent);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* --- Slide-specific background variations --- */
+        .slide-cover {
+            background:
+                radial-gradient(ellipse at 30% 50%, rgba(201, 168, 76, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 30%, rgba(212, 165, 116, 0.06) 0%, transparent 45%),
+                radial-gradient(ellipse at 50% 80%, rgba(232, 180, 184, 0.04) 0%, transparent 40%),
+                var(--bg-primary);
+        }
+
+        .slide-data {
+            background:
+                radial-gradient(ellipse at 50% 40%, rgba(201, 168, 76, 0.1) 0%, transparent 50%),
+                radial-gradient(ellipse at 20% 80%, rgba(201, 168, 76, 0.06) 0%, transparent 40%),
+                var(--bg-primary);
+        }
+
+        .slide-ending {
+            background:
+                radial-gradient(ellipse at 50% 60%, rgba(212, 165, 116, 0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(201, 168, 76, 0.04) 0%, transparent 40%),
+                var(--bg-primary);
+        }
+
+        /* --- Typography --- */
+        body {
+            font-family: var(--font-body);
+            color: var(--text-primary);
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        h1 {
+            font-family: var(--font-display);
+            font-weight: var(--title-weight);
+            font-size: var(--title-size);
+            line-height: 1.2;
+            letter-spacing: 0.02em;
+            color: var(--text-primary);
+        }
+
+        h2 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: var(--h2-size);
+            line-height: 1.25;
+            color: var(--text-primary);
+        }
+
+        h3 {
+            font-family: var(--font-display);
+            font-weight: 600;
+            font-size: var(--h3-size);
+            line-height: 1.3;
+            color: var(--text-primary);
+        }
+
+        .subtitle {
+            font-family: var(--font-body);
+            font-size: var(--body-size);
+            font-weight: 400;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            letter-spacing: 0.03em;
+        }
+
+        .gold-text {
+            color: var(--accent-gold);
+        }
+
+        .warm-text {
+            color: var(--accent-warm);
+        }
+
+        .muted-text {
+            color: var(--text-muted);
+        }
+
+        .small-text {
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+        }
+
+        /* --- Section tag (page number) --- */
+        .section-tag {
+            font-family: var(--font-display);
+            font-size: clamp(0.7rem, 1.2vw, 1rem);
+            color: var(--accent-gold);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: clamp(0.25rem, 1vh, 0.75rem);
+            opacity: 0.7;
+        }
+
+        /* --- Slide number (bottom right) --- */
+        .slide-number {
+            position: absolute;
+            bottom: clamp(0.75rem, 2vw, 1.5rem);
+            right: clamp(1.5rem, 4vw, 4rem);
+            font-family: var(--font-display);
+            font-size: clamp(0.7rem, 1.2vw, 1rem);
+            color: var(--text-muted);
+            z-index: 10;
+            pointer-events: none;
+            font-style: italic;
+        }
+
+        .slide-number .current {
+            color: var(--accent-gold);
+        }
+
+        /* --- Gold divider --- */
+        .divider {
+            width: clamp(2rem, 4vw, 4rem);
+            height: 2px;
+            background: var(--accent-gold-dim);
+            margin: clamp(0.5rem, 1.5vh, 1rem) 0;
+        }
+
+        /* --- Cover slide --- */
+        .cover-title {
+            font-size: clamp(2.5rem, 7vw, 5.5rem);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            line-height: 1.15;
+        }
+
+        .cover-subtitle {
+            font-family: var(--font-body);
+            font-size: clamp(0.85rem, 1.8vw, 1.25rem);
+            color: var(--text-secondary);
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            line-height: 1.6;
+            max-width: min(80vw, 700px);
+        }
+
+        .cover-year {
+            font-family: var(--font-display);
+            font-size: clamp(5rem, 15vw, 12rem);
+            font-weight: 700;
+            color: rgba(201, 168, 76, 0.06);
+            position: absolute;
+            right: clamp(2rem, 6vw, 6rem);
+            bottom: clamp(1rem, 3vw, 3rem);
+            line-height: 1;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* --- Decorative abstract circle (ink-wash inspired) --- */
+        .ink-circle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .ink-circle-1 {
+            width: min(40vw, 400px);
+            height: min(40vw, 400px);
+            background: radial-gradient(circle, rgba(201, 168, 76, 0.05) 0%, transparent 70%);
+            top: -10%;
+            right: -5%;
+        }
+
+        .ink-circle-2 {
+            width: min(30vw, 300px);
+            height: min(30vw, 300px);
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.04) 0%, transparent 70%);
+            bottom: -5%;
+            left: -5%;
+        }
+
+        /* --- Stat display (big numbers) --- */
+        .stat-number {
+            font-family: var(--font-display);
+            font-size: var(--stat-size);
+            font-weight: 700;
+            color: var(--accent-gold);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-family: var(--font-body);
+            font-size: var(--body-size);
+            color: var(--text-secondary);
+            font-weight: 400;
+        }
+
+        /* --- Card component --- */
+        .card-grid {
+            display: grid;
+            gap: clamp(0.5rem, 1vw, 0.85rem);
+        }
+
+        .card-grid-2 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .card-grid-3 {
+            grid-template-columns: 1fr 1fr 1fr;
+        }
+
+        .card-grid-4 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: clamp(4px, 0.5vw, 8px);
+            padding: clamp(0.6rem, 1.5vw, 1rem);
+            transition: border-color 0.3s ease;
+        }
+
+        .card-gold {
+            border-color: var(--border-gold);
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin-bottom: clamp(0.2rem, 0.5vh, 0.4rem);
+        }
+
+        .card-body {
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .card .stat-inline {
+            font-family: var(--font-display);
+            font-size: clamp(1.2rem, 2.5vw, 2rem);
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        /* --- Highlight box --- */
+        .highlight-box {
+            background: rgba(201, 168, 76, 0.06);
+            border-left: 3px solid var(--accent-gold);
+            padding: clamp(0.6rem, 1.5vw, 1rem) clamp(0.8rem, 2vw, 1.5rem);
+            border-radius: 0 4px 4px 0;
+            margin: clamp(0.3rem, 1vh, 0.6rem) 0;
+        }
+
+        .highlight-box p {
+            font-size: clamp(0.8rem, 1.3vw, 1rem);
+            color: var(--text-primary);
+            line-height: 1.5;
+            font-style: italic;
+        }
+
+        /* --- Data comparison (two-column big numbers) --- */
+        .data-pair {
+            display: flex;
+            gap: clamp(1rem, 3vw, 3rem);
+            justify-content: center;
+            align-items: flex-start;
+            flex-wrap: wrap;
+        }
+
+        .data-item {
+            text-align: center;
+            min-width: clamp(120px, 25vw, 250px);
+        }
+
+        .data-item .stat-number {
+            display: block;
+        }
+
+        .data-item .stat-label {
+            display: block;
+            margin-top: clamp(0.2rem, 0.5vh, 0.5rem);
+        }
+
+        /* --- Comparison table (Slide 18) --- */
+        .comparison-table {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: clamp(0.4rem, 1vw, 0.75rem);
+            margin-top: clamp(0.3rem, 1vh, 0.75rem);
+        }
+
+        .comparison-col {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: clamp(4px, 0.5vw, 8px);
+            padding: clamp(0.5rem, 1.2vw, 1rem);
+            text-align: center;
+        }
+
+        .comparison-col.highlight {
+            border-color: var(--border-gold);
+            background: rgba(201, 168, 76, 0.05);
+        }
+
+        .comparison-col .col-title {
+            font-family: var(--font-display);
+            font-size: clamp(0.8rem, 1.3vw, 1.1rem);
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: clamp(0.3rem, 0.5vh, 0.5rem);
+            padding-bottom: clamp(0.2rem, 0.3vh, 0.4rem);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .comparison-col .col-check {
+            color: var(--accent-green);
+            font-size: var(--body-size);
+        }
+
+        .comparison-col .col-cross {
+            color: var(--text-muted);
+            font-size: var(--body-size);
+        }
+
+        .comparison-col .col-item {
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+            padding: clamp(0.15rem, 0.3vh, 0.3rem) 0;
+            line-height: 1.4;
+        }
+
+        /* --- Flow/process steps --- */
+        .flow-steps {
+            display: flex;
+            gap: clamp(0.3rem, 0.8vw, 0.6rem);
+            align-items: flex-start;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .flow-step {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: clamp(4px, 0.5vw, 8px);
+            padding: clamp(0.4rem, 1vw, 0.75rem);
+            text-align: center;
+            flex: 1;
+            min-width: clamp(60px, 10vw, 100px);
+        }
+
+        .flow-step .step-num {
+            font-family: var(--font-display);
+            font-size: clamp(0.7rem, 1.2vw, 1rem);
+            font-weight: 600;
+            color: var(--accent-gold);
+            display: block;
+            margin-bottom: clamp(0.15rem, 0.3vh, 0.3rem);
+        }
+
+        .flow-step .step-label {
+            font-size: clamp(0.55rem, 0.9vw, 0.75rem);
+            color: var(--text-secondary);
+            line-height: 1.3;
+        }
+
+        .flow-arrow {
+            color: var(--accent-gold-dim);
+            font-size: clamp(1rem, 2vw, 1.5rem);
+            align-self: center;
+            padding: 0 clamp(0.1rem, 0.3vw, 0.3rem);
+        }
+
+        /* --- Case card (Slide 20) --- */
+        .case-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: clamp(4px, 0.5vw, 8px);
+            padding: clamp(0.5rem, 1.2vw, 0.9rem);
+        }
+
+        .case-card .case-title {
+            font-family: var(--font-display);
+            font-size: clamp(0.85rem, 1.3vw, 1.1rem);
+            font-weight: 600;
+            color: var(--accent-warm);
+            margin-bottom: clamp(0.15rem, 0.3vh, 0.3rem);
+        }
+
+        .case-card .case-detail {
+            font-size: var(--small-size);
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .case-card .case-result {
+            font-family: var(--font-display);
+            font-size: clamp(1rem, 1.8vw, 1.4rem);
+            font-weight: 600;
+            color: var(--accent-gold);
+            margin-top: clamp(0.2rem, 0.4vh, 0.4rem);
+        }
+
+        /* --- Principle pill (Slide 15) --- */
+        .principle-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: clamp(0.4rem, 1vw, 0.75rem);
+        }
+
+        .principle-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: clamp(4px, 0.5vw, 8px);
+            padding: clamp(0.4rem, 1vw, 0.75rem);
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+
+        .principle-item .principle-icon {
+            font-size: clamp(1.2rem, 2vw, 1.6rem);
+            margin-bottom: clamp(0.15rem, 0.3vh, 0.3rem);
+        }
+
+        .principle-item .principle-text {
+            font-size: var(--small-size);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-weight: 500;
+        }
+
+        .principle-item .principle-sub {
+            font-size: clamp(0.55rem, 0.8vw, 0.7rem);
+            color: var(--text-muted);
+            margin-top: clamp(0.1rem, 0.2vh, 0.2rem);
+        }
+
+        /* --- Ending slide --- */
+        .ending-quote {
+            font-family: var(--font-display);
+            font-size: clamp(1.1rem, 2.5vw, 2rem);
+            font-weight: 500;
+            font-style: italic;
+            color: var(--text-primary);
+            line-height: 1.5;
+            max-width: min(85vw, 650px);
+            text-align: center;
+        }
+
+        /* --- Flex layouts --- */
+        .flex-row {
+            display: flex;
+            gap: clamp(0.5rem, 1.5vw, 1.5rem);
+            align-items: stretch;
+        }
+
+        .flex-col {
+            flex: 1;
+        }
+
+        /* ===========================================
+           ANIMATIONS: Calm & Meditative
+           Slow fades, gentle reveals
+           =========================================== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(20px);
+            transition:
+                opacity var(--duration-normal) var(--ease-out-expo),
+                transform var(--duration-normal) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger children */
+        .reveal:nth-child(1) {
+            transition-delay: 0.05s;
+        }
+        .reveal:nth-child(2) {
+            transition-delay: 0.12s;
+        }
+        .reveal:nth-child(3) {
+            transition-delay: 0.2s;
+        }
+        .reveal:nth-child(4) {
+            transition-delay: 0.28s;
+        }
+        .reveal:nth-child(5) {
+            transition-delay: 0.35s;
+        }
+        .reveal:nth-child(6) {
+            transition-delay: 0.42s;
+        }
+        .reveal:nth-child(7) {
+            transition-delay: 0.49s;
+        }
+        .reveal:nth-child(8) {
+            transition-delay: 0.56s;
+        }
+        .reveal:nth-child(9) {
+            transition-delay: 0.63s;
+        }
+        .reveal:nth-child(10) {
+            transition-delay: 0.7s;
+        }
+
+        /* Scale reveal for emphasis */
+        .reveal-scale {
+            opacity: 0;
+            transform: scale(0.92);
+            transition:
+                opacity var(--duration-slow) var(--ease-out-expo),
+                transform var(--duration-slow) var(--ease-spring);
+        }
+
+        .slide.visible .reveal-scale {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Blur in for cover */
+        .reveal-blur {
+            opacity: 0;
+            filter: blur(8px);
+            transition:
+                opacity var(--duration-slow) var(--ease-out-expo),
+                filter var(--duration-slow) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal-blur {
+            opacity: 1;
+            filter: blur(0);
+        }
+
+        /* Fade in only (for bg elements) */
+        .reveal-fade {
+            opacity: 0;
+            transition: opacity var(--duration-slow) var(--ease-out-expo);
+        }
+
+        .slide.visible .reveal-fade {
+            opacity: 1;
+        }
+
+        /* ===========================================
+           NAVIGATION: Progress bar
+           =========================================== */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-gold), var(--accent-warm));
+            z-index: 1000;
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* ===========================================
+           NAVIGATION: Dots
+           =========================================== */
+        .nav-dots {
+            position: fixed;
+            right: clamp(0.6rem, 1.5vw, 1.2rem);
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: clamp(4px, 0.5vh, 8px);
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .nav-dot {
+            width: clamp(6px, 0.6vw, 8px);
+            height: clamp(6px, 0.6vw, 8px);
+            border-radius: 50%;
+            background: rgba(232, 228, 223, 0.15);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            pointer-events: auto;
+            border: none;
+            padding: 0;
+        }
+
+        .nav-dot:hover {
+            background: rgba(232, 228, 223, 0.4);
+        }
+
+        .nav-dot.active {
+            background: var(--accent-gold);
+            box-shadow: 0 0 8px rgba(201, 168, 76, 0.3);
+            transform: scale(1.3);
+        }
+
+        /* ===========================================
+           KEYBOARD HINT
+           =========================================== */
+        .keyboard-hint {
+            position: fixed;
+            bottom: clamp(0.5rem, 1.5vw, 1rem);
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: clamp(0.55rem, 0.8vw, 0.7rem);
+            color: var(--text-muted);
+            z-index: 1000;
+            pointer-events: none;
+            opacity: 0.5;
+            letter-spacing: 0.05em;
+            font-family: var(--font-body);
+        }
+
+        /* ===========================================
+           RESPONSIVE: Narrow screens
+           =========================================== */
+        @media (max-width: 768px) {
+            .card-grid-2,
+            .card-grid-3,
+            .comparison-table {
+                grid-template-columns: 1fr;
+            }
+            .flex-row {
+                flex-direction: column;
+            }
+            .principle-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .card-grid-4 {
+                grid-template-columns: 1fr;
+            }
+            .data-pair {
+                flex-direction: column;
+                align-items: center;
+            }
+            .flow-steps {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .flow-arrow {
+                transform: rotate(90deg);
+                text-align: center;
+            }
+            .nav-dots {
+                display: none;
+            }
+            .slide-number {
+                bottom: clamp(0.4rem, 1vw, 0.8rem);
+                right: clamp(0.8rem, 2vw, 1.5rem);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .principle-grid {
+                grid-template-columns: 1fr;
+            }
+            .cover-year {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===========================================
+         PROGRESS BAR
+         =========================================== -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- ===========================================
+         NAVIGATION DOTS (generated by JS)
+         =========================================== -->
+    <nav class="nav-dots" id="navDots"></nav>
+
+    <!-- ===========================================
+         KEYBOARD HINT
+         =========================================== -->
+    <div class="keyboard-hint">← → 方向键翻页</div>
+
+    <!-- ===========================================
+         SLIDE 01 — COVER
+         眸子还神功
+         =========================================== -->
+    <section class="slide slide-cover" data-slide="1">
+        <div class="slide-content" style="justify-content: center; align-items: center; text-align: center; position: relative; z-index: 2;">
+            <div class="reveal-blur" style="margin-bottom: clamp(0.5rem, 1.5vh, 1rem);">
+                <span class="section-tag">阅读研究报告 · 1989</span>
+            </div>
+            <h1 class="cover-title reveal-blur" style="transition-delay: 0.15s;">眸子还神功</h1>
+            <div class="divider reveal-fade" style="margin: clamp(0.75rem, 2vh, 1.5rem) auto; transition-delay: 0.3s;"></div>
+            <p class="cover-subtitle reveal-blur" style="transition-delay: 0.4s;">
+                一本80页的气功护眼古籍<br class="mobile-break" />
+                两位体育老师的十年心血
+            </p>
+        </div>
+        <div class="cover-year">1989</div>
+        <div class="ink-circle ink-circle-1"></div>
+        <div class="ink-circle ink-circle-2"></div>
+        <div class="slide-number"><span class="current">01</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 02 — YOUR EYES TODAY
+         你的眼睛，今天工作了几个小时？
+         =========================================== -->
+    <section class="slide" data-slide="2">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">引子</span>
+            <h2 class="reveal">你的眼睛，今天工作了几个小时？</h2>
+            <div class="divider reveal"></div>
+            <div class="reveal" style="display: flex; align-items: center; gap: clamp(1rem, 3vw, 3rem); flex-wrap: wrap; margin: clamp(0.3rem, 1vh, 0.75rem) 0;">
+                <div style="text-align: center;">
+                    <span class="stat-number" style="font-size: clamp(3rem, 10vw, 7rem);">12h+</span>
+                    <span class="stat-label" style="display: block;">日均屏幕时长</span>
+                </div>
+                <div style="flex: 1; min-width: 200px;">
+                    <p class="subtitle">从睁眼到闭眼，你眼球的肌肉运动量 ≈ 跑了一场马拉松——但你没有给它任何拉伸和休息。</p>
+                </div>
+            </div>
+            <div class="highlight-box reveal">
+                <p>我们每天超负荷使用眼睛，却从没想过要「锻炼」它——<br />仿佛它只是一件耗材，而不是一套可以主动维护的系统。</p>
+            </div>
+            <div class="small-text reveal" style="margin-top: auto;">
+                互动：看屏幕超过 8 小时的举手？12 小时的呢？
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">02</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 03 — 30-YEAR ALARM
+         30年前的警报，今天还在响
+         =========================================== -->
+    <section class="slide" data-slide="3">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">共鸣</span>
+            <h2 class="reveal">30年前的警报，今天还在响</h2>
+            <div class="divider reveal"></div>
+
+            <div class="data-pair reveal" style="margin: clamp(0.5rem, 2vh, 1.5rem) 0;">
+                <div class="data-item">
+                    <span class="stat-number" style="font-size: clamp(1.8rem, 5vw, 3.5rem);">~35%</span>
+                    <span class="stat-label">1980年代青少年近视率</span>
+                    <span class="small-text" style="display: block; margin-top: 0.2rem;">已是当时重大公共卫生问题</span>
+                </div>
+                <div style="font-size: clamp(1.5rem, 3vw, 2.5rem); color: var(--text-muted); align-self: center;">→</div>
+                <div class="data-item">
+                    <span class="stat-number" style="font-size: clamp(1.8rem, 5vw, 3.5rem); color: var(--accent-terracotta);">~60%+</span>
+                    <span class="stat-label">2020年代青少年近视率</span>
+                    <span class="small-text" style="display: block; margin-top: 0.2rem;">问题不仅没解决，更严峻了</span>
+                </div>
+            </div>
+
+            <div class="highlight-box reveal">
+                <p>但1986年，有一群孩子做出了总有效率 <strong style="color: var(--accent-gold);">100%</strong> 的成绩——<br />这个数字，让我复读了三遍才敢相信。</p>
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">03</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 04 — THE FORGOTTEN BOOK
+         一本被遗忘的奇书
+         =========================================== -->
+    <section class="slide" data-slide="4">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">背景</span>
+            <h2 class="reveal">一本被遗忘的奇书</h2>
+            <div class="divider reveal"></div>
+            <div class="flex-row reveal" style="margin: clamp(0.3rem, 1vh, 0.75rem) 0;">
+                <div class="flex-col">
+                    <div class="card card-gold" style="text-align: center; padding: clamp(0.8rem, 2vw, 1.5rem);">
+                        <div style="font-family: var(--font-display); font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 700; color: var(--accent-gold); letter-spacing: 0.1em;">眸子还神功</div>
+                        <div class="divider" style="margin: 0.5rem auto;"></div>
+                        <div class="small-text" style="font-size: clamp(0.7rem, 1.1vw, 0.9rem); line-height: 1.8;">
+                            郑育民 · 渊华荃 编著<br />
+                            1989 年出版 · 80 页<br />
+                            陕西省气功科学研究会 支持
+                        </div>
+                    </div>
+                </div>
+                <div class="flex-col" style="display: flex; flex-direction: column; justify-content: center;">
+                    <p class="subtitle">这不是网络时代的营销产物——<br />这是一本有学术背书、有临床数据、有完整体系的专著。</p>
+                    <p class="small-text" style="margin-top: 0.5rem; color: var(--text-muted);">两位作者不是中医大师——他们是体育老师。</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">04</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 05 — TWO PE TEACHERS
+         两位体育老师的初心
+         =========================================== -->
+    <section class="slide" data-slide="5">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">故事</span>
+            <h2 class="reveal">两位体育老师的初心</h2>
+            <div class="divider reveal"></div>
+            <div class="flex-row reveal" style="gap: clamp(1rem, 2.5vw, 2rem);">
+                <div class="card" style="flex: 1; text-align: center;">
+                    <div class="card-title">郑育民</div>
+                    <div class="card-body">从事体育教学二十余年<br />亲见大量学生视力严重下降甚至致盲<br />「深感忧虑」</div>
+                </div>
+                <div class="card" style="flex: 1; text-align: center;">
+                    <div class="card-title">渊华荃</div>
+                    <div class="card-body">同样的一线体育教师<br />与郑育民合作研创<br />决心为孩子们找一条出路</div>
+                </div>
+            </div>
+            <div class="highlight-box reveal">
+                <p>最有力的动机，往往来自离问题最近的人。<br />——他们不是中医大师，没有祖传秘方。他们是每天看到孩子视力下降的普通老师。</p>
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">05</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 06 — BOOK STRUCTURE
+         一图看懂全书结构
+         =========================================== -->
+    <section class="slide" data-slide="6">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">总览</span>
+            <h2 class="reveal" style="margin-bottom: clamp(0.2rem, 0.5vh, 0.4rem);">一图看懂全书结构</h2>
+            <p class="subtitle reveal">7个章节 + 临床附录 = 一套完整的「自养·自练·自治」体系</p>
+            <div class="divider reveal"></div>
+
+            <div class="flow-steps reveal" style="margin: clamp(0.3rem, 1vh, 0.75rem) 0;">
+                <div class="flow-step">
+                    <span class="step-num">壹</span>
+                    <span class="step-label">运目调视<br/><span class="muted-text">八节眼球操</span></span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">
+                    <span class="step-num">贰</span>
+                    <span class="step-label">五圆桩<br/><span class="muted-text">站桩养气</span></span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">
+                    <span class="step-num">叁</span>
+                    <span class="step-label">采气修炼<br/><span class="muted-text">外气内收</span></span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step" style="border-color: var(--border-gold);">
+                    <span class="step-num" style="color: var(--accent-gold);">肆</span>
+                    <span class="step-label">外气回授<br/><span class="muted-text" style="color: var(--accent-gold-dim);">核心独创</span></span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step">
+                    <span class="step-num">伍</span>
+                    <span class="step-label">静养收功<br/><span class="muted-text">收尾稳固</span></span>
+                </div>
+            </div>
+
+            <div class="small-text reveal" style="text-align: center; color: var(--text-muted);">
+                附：练功须知 · 辅助功法 · 临床数据（107例 + 148例）
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">06</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 07 — EYE EXERCISES OVERVIEW
+         运目调视：眼睛的8节体操
+         =========================================== -->
+    <section class="slide" data-slide="7">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">功法 · 壹</span>
+            <h2 class="reveal">运目调视：眼睛的8节体操</h2>
+            <div class="divider reveal"></div>
+
+            <div class="card-grid card-grid-4 reveal" style="margin: clamp(0.3rem, 0.8vh, 0.5rem) 0;">
+                <div class="card" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1rem, 1.8vw, 1.4rem); font-weight: 600; color: var(--accent-gold);">① 远视近观</div>
+                    <div class="small-text" style="color: var(--text-secondary);">远近调焦，扩大视野</div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1rem, 1.8vw, 1.4rem); font-weight: 600; color: var(--accent-gold);">② 横转</div>
+                    <div class="small-text" style="color: var(--text-secondary);">左右平移，活动眼外肌</div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1rem, 1.8vw, 1.4rem); font-weight: 600; color: var(--accent-gold);">③ 观天视地</div>
+                    <div class="small-text" style="color: var(--text-secondary);">上下翻转，伸展睫状肌</div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1rem, 1.8vw, 1.4rem); font-weight: 600; color: var(--accent-gold);">④ 划圈</div>
+                    <div class="small-text" style="color: var(--text-secondary);">环转运动，全面活动</div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1rem, 1.8vw, 1.4rem); font-weight: 600; color: var(--accent-gold);">⑤ 斜视</div>
+                    <div class="small-text" style="color: var(--text-secondary);">四向斜角，协调眼肌</div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1rem, 1.8vw, 1.4rem); font-weight: 600; color: var(--accent-gold);">⑥ 旋转</div>
+                    <div class="small-text" style="color: var(--text-secondary);">顺逆转圈，增强弹性</div>
+                </div>
+                <div class="card card-gold" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1rem, 1.8vw, 1.4rem); font-weight: 600; color: var(--accent-gold);">⑦ 陷闭 ★</div>
+                    <div class="small-text" style="color: var(--text-secondary);">张闭意守，改善房水循环</div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1rem, 1.8vw, 1.4rem); font-weight: 600; color: var(--accent-gold);">⑧ 静养</div>
+                    <div class="small-text" style="color: var(--text-secondary);">搓手抚眼，温热消除</div>
+                </div>
+            </div>
+
+            <div class="highlight-box reveal">
+                <p>和眼保健操的根本区别：眼保健操是按摩穴位，这是主动训练眼球肌肉——<br />一个是别人给你按摩，一个是你自己主动练。</p>
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">07</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 08 — KEY MOVE: 陷闭
+         关键动作：陷闭
+         =========================================== -->
+    <section class="slide" data-slide="8">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">功法 · 重点</span>
+            <h2 class="reveal">关键动作：陷闭</h2>
+            <p class="subtitle reveal">你会眨眼睛吗？——一个被忽视的生理机制</p>
+            <div class="divider reveal"></div>
+
+            <div class="flex-row reveal" style="margin: clamp(0.3rem, 1vh, 0.75rem) 0;">
+                <div class="flex-col card card-gold" style="display: flex; flex-direction: column; justify-content: center;">
+                    <h3 style="font-size: clamp(1rem, 1.8vw, 1.3rem); color: var(--accent-gold); margin-bottom: 0.3rem;">三步做法</h3>
+                    <div style="font-size: var(--body-size); color: var(--text-primary); line-height: 1.6;">
+                        ① 张大双眼<br />
+                        ② 慢慢闭合 → 意守双目 6 秒<br />
+                        ③ 缓缓睁开，反复 7 次
+                    </div>
+                </div>
+                <div class="flex-col" style="display: flex; flex-direction: column; justify-content: center;">
+                    <div class="highlight-box" style="border-left-color: var(--accent-terracotta);">
+                        <p style="font-style: normal; font-size: var(--small-size);">
+                            <strong style="color: var(--accent-terracotta);">科学原理：</strong><br />
+                            张闭直接影响前房角大小 → 巩膜静脉窦开合 →<br />
+                            加强房水循环 → 为角膜、玻璃体提供营养交换
+                        </p>
+                    </div>
+                    <p class="small-text" style="color: var(--text-muted); margin-top: 0.3rem;">简单吗？太简单了。有效吗？有效。</p>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">08</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 09 — FIVE CIRCLE PILE
+         五圆桩：环抱宇宙的站桩
+         =========================================== -->
+    <section class="slide" data-slide="9">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">功法 · 贰</span>
+            <h2 class="reveal">五圆桩：环抱宇宙的站桩</h2>
+            <div class="divider reveal"></div>
+
+            <div class="flex-row reveal">
+                <div class="flex-col" style="display: flex; flex-direction: column; justify-content: center;">
+                    <p class="subtitle" style="font-style: italic; color: var(--accent-gold);">
+                        "顶天立地采阴阳，环抱宇宙入仙境"
+                    </p>
+                    <p class="subtitle" style="margin-top: 0.5rem;">
+                        核心基础功 × 静功 × 养气——
+                    </p>
+                    <p class="subtitle" style="font-weight: 500;">「练功百日，必能外气内收」</p>
+                </div>
+                <div class="flex-col">
+                    <div class="card" style="margin-bottom: 0.5rem;">
+                        <div class="card-title">桩势要领</div>
+                        <div class="card-body">
+                            双脚与肩同宽 → 双膝微屈 →<br />
+                            双臂环抱胸前，两手心相对如抱球<br />
+                            垂肩坠肘 · 含胸拔背 · 松静自然
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">意念</div>
+                        <div class="card-body">
+                            环抱一个无限大的宇宙气球<br />
+                            缓慢拉大 → 合拢缩小<br />
+                            使气场与宇宙浑然一体
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">09</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 10 — ENERGY MAP
+         五圆桩的意念地图
+         =========================================== -->
+    <section class="slide" data-slide="10">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">功法 · 贰</span>
+            <h2 class="reveal">五圆桩的意念地图</h2>
+            <p class="subtitle reveal">劳宫 → 百会 → 面部 → 胸腔 → 丹田</p>
+            <div class="divider reveal"></div>
+
+            <div class="flow-steps reveal" style="margin: clamp(0.5rem, 1.5vh, 1rem) 0;">
+                <div class="flow-step" style="flex: 1;">
+                    <span class="step-num">❶</span>
+                    <span class="step-label">劳宫穴<br/><span class="muted-text">意守10个数</span></span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step" style="flex: 1;">
+                    <span class="step-num">❷</span>
+                    <span class="step-label">百会穴<br/><span class="muted-text">上托气贯</span></span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step" style="flex: 1;">
+                    <span class="step-num">❸</span>
+                    <span class="step-label">面部<br/><span class="muted-text">神光内收</span></span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step" style="flex: 1;">
+                    <span class="step-num">❹</span>
+                    <span class="step-label">胸腔<br/><span class="muted-text">气行膻中</span></span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step" style="flex: 1; border-color: var(--border-gold);">
+                    <span class="step-num" style="color: var(--accent-gold);">❺</span>
+                    <span class="step-label">丹田<br/><span class="muted-text">气归气海</span></span>
+                </div>
+            </div>
+
+            <div class="highlight-box reveal">
+                <p>站桩不是站在那儿发呆——它是一种注意力训练。<br />跟瑜伽的能量巡行、正念冥想的身体扫描异曲同工。</p>
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">10</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 11 — QI HARVESTING
+         采气修炼：不是你想象的那种"采气"
+         =========================================== -->
+    <section class="slide" data-slide="11">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">功法 · 叁</span>
+            <h2 class="reveal">采气修炼</h2>
+            <p class="subtitle reveal">不是你想象的那种"采气"</p>
+            <div class="divider reveal"></div>
+
+            <div class="flex-row reveal" style="gap: clamp(0.8rem, 2vw, 1.5rem);">
+                <div class="card" style="flex: 1;">
+                    <div class="card-title">外气内收</div>
+                    <div class="card-body">
+                        掌心向下伸展 → 沿任脉下引<br />
+                        经会阴、涌泉 → 入地深处<br />
+                        回照双目 → 开合往返 7 次
+                    </div>
+                </div>
+                <div class="card" style="flex: 1;">
+                    <div class="card-title">开合运气</div>
+                    <div class="card-body">
+                        上下抱球开合 7 次<br />
+                        左右抱球开合 7 次<br />
+                        通经开窍，调气到指
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box reveal">
+                <p>手臂上抬下压始终沿身体前正中线（任脉）进行——<br />
+                小指带动转掌，开合不大于30度。<br />
+                这不是随便画符——每一度、每一条经络都是有讲究的。</p>
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">11</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 12 — EXTERNAL QI FEEDBACK (KEY SLIDE)
+         外气回授：这本书最独特的发明
+         =========================================== -->
+    <section class="slide" data-slide="12">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">功法 · 肆 · 核心</span>
+            <h2 class="reveal">外气回授</h2>
+            <p class="subtitle reveal">自己给自己发气——既是发射者，也是接收者</p>
+            <div class="divider reveal"></div>
+
+            <p class="subtitle reveal" style="font-size: var(--small-size); color: var(--text-muted); margin-bottom: clamp(0.3rem, 0.8vh, 0.5rem);">
+                用现代语言翻译：信息反馈 + 物理刺激 + 神经调节
+            </p>
+
+            <div class="card-grid card-grid-3 reveal">
+                <div class="card" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 600; color: var(--accent-warm);">气化化学</div>
+                    <div class="divider" style="margin: 0.3rem auto;"></div>
+                    <div class="card-body">
+                        真气进入眼内<br />修复眼内组织代谢<br />打破疲劳恶性循环
+                    </div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 600; color: var(--accent-warm);">物理刺激</div>
+                    <div class="divider" style="margin: 0.3rem auto;"></div>
+                    <div class="card-body">
+                        手部运动对眼球<br />产生物理按摩<br />使睫状肌放松
+                    </div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1.1rem, 1.8vw, 1.3rem); font-weight: 600; color: var(--accent-warm);">神经调节</div>
+                    <div class="divider" style="margin: 0.3rem auto;"></div>
+                    <div class="card-body">
+                        提高视觉神经<br />及中枢敏锐度<br />神经可塑性训练
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box reveal">
+                <p>我知道「外气」这两个字听着很玄——我第一次看到时也这么觉得。<br />
+                但把三个机制读完……你会发现它说的是：<strong style="color: var(--accent-gold);">你能用自己的手，给自己的眼睛做一次修复。</strong></p>
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">12</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 13 — THREE TECHNIQUES
+         三种手法，立等可取
+         =========================================== -->
+    <section class="slide" data-slide="13">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">功法 · 实操</span>
+            <h2 class="reveal">三种手法，立等可取</h2>
+            <div class="divider reveal"></div>
+
+            <div class="card-grid card-grid-3 reveal" style="margin: clamp(0.3rem, 1vh, 0.75rem) 0;">
+                <div class="card card-gold" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; color: var(--accent-gold);">前后推拉</div>
+                    <div class="divider" style="margin: 0.3rem auto;"></div>
+                    <div class="card-body">
+                        掌心距眼 ~5cm<br />
+                        前推10秒意拉病气<br />
+                        后收15秒意发真气<br />
+                        反复7次
+                    </div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; color: var(--accent-warm);">左右平移</div>
+                    <div class="divider" style="margin: 0.3rem auto;"></div>
+                    <div class="card-body">
+                        双手正对眼球<br />
+                        同时向左 → 向右平移<br />
+                        眼球完全被动放松<br />
+                        七趟往返
+                    </div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1.2rem, 2vw, 1.5rem); font-weight: 600; color: var(--accent-warm);">前后旋转</div>
+                    <div class="divider" style="margin: 0.3rem auto;"></div>
+                    <div class="card-body">
+                        劳宫对眼球<br />
+                        顺时针7圈<br />
+                        逆时针7圈<br />
+                        被动接受导引
+                    </div>
+                </div>
+            </div>
+
+            <div class="small-text reveal" style="text-align: center; color: var(--text-muted);">
+                操作简单到令人惊讶——你不需要任何器具、药物，只需要一双手。
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">13</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 14 — COOLING DOWN
+         静养收功：没有收尾，前功尽弃
+         =========================================== -->
+    <section class="slide" data-slide="14">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">功法 · 伍</span>
+            <h2 class="reveal">静养收功</h2>
+            <p class="subtitle reveal">百脉之争在于关——气散不收易出偏差</p>
+            <div class="divider reveal"></div>
+
+            <div class="flow-steps reveal">
+                <div class="flow-step" style="flex: 1;">
+                    <span class="step-num">❶</span>
+                    <span class="step-label">搓手抚眼<br/><span class="muted-text">温热按摩14圈</span></span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step" style="flex: 1;">
+                    <span class="step-num">❷</span>
+                    <span class="step-label">沿鼻梁下推<br/><span class="muted-text">聚气归丹田</span></span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step" style="flex: 1;">
+                    <span class="step-num">❸</span>
+                    <span class="step-label">吞津咽液<br/><span class="muted-text">「金津玉液」还丹</span></span>
+                </div>
+                <span class="flow-arrow">→</span>
+                <div class="flow-step" style="flex: 1;">
+                    <span class="step-num">❹</span>
+                    <span class="step-label">站桩稳固<br/><span class="muted-text">意守丹田片刻</span></span>
+                </div>
+            </div>
+
+            <div class="highlight-box reveal" style="margin-top: clamp(0.5rem, 1.5vh, 1rem);">
+                <p>就像健身完不拉伸——短期内没事，长期一定出问题。<br />收功就是给眼睛做一次健身后拉伸。练多少不重要，收得有多好才重要。</p>
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">14</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 15 — PRACTICE PRINCIPLES
+         十四项练功须知 · 精选
+         =========================================== -->
+    <section class="slide" data-slide="15">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">原则</span>
+            <h2 class="reveal">练功须知 · 精选</h2>
+            <p class="subtitle reveal">哪些原则超越了时代，至今仍然适用？</p>
+            <div class="divider reveal"></div>
+
+            <div class="principle-grid reveal">
+                <div class="principle-item">
+                    <div class="principle-icon">☀️</div>
+                    <div class="principle-text">愉快心情</div>
+                    <div class="principle-sub">高兴地练比忧郁地练强十倍</div>
+                </div>
+                <div class="principle-item">
+                    <div class="principle-icon">⛈️</div>
+                    <div class="principle-text">恶劣情绪停练</div>
+                    <div class="principle-sub">生气时练功易伤身</div>
+                </div>
+                <div class="principle-item">
+                    <div class="principle-icon">🌱</div>
+                    <div class="principle-text">功到自然成</div>
+                    <div class="principle-sub">循序渐进，不急于求成</div>
+                </div>
+                <div class="principle-item">
+                    <div class="principle-icon">🌙</div>
+                    <div class="principle-text">三分练七分养</div>
+                    <div class="principle-sub">休息时身体才真正变强</div>
+                </div>
+                <div class="principle-item" style="border-color: var(--border-gold);">
+                    <div class="principle-icon">💪</div>
+                    <div class="principle-text">月经期可练功</div>
+                    <div class="principle-sub" style="color: var(--accent-gold-dim);">反常识：反而有利气机调和</div>
+                </div>
+                <div class="principle-item">
+                    <div class="principle-icon">💎</div>
+                    <div class="principle-text">德高功深</div>
+                    <div class="principle-sub">修德是练功的重要内容</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">15</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 16 — AUXILIARY EXERCISES
+         辅助功法：向自然借能量
+         =========================================== -->
+    <section class="slide" data-slide="16">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">功法 · 辅</span>
+            <h2 class="reveal">辅助功法</h2>
+            <p class="subtitle reveal">向自然借能量——本质是呼吸训练 + 日光疗法 + 冥想</p>
+            <div class="divider reveal"></div>
+
+            <div class="card-grid card-grid-3 reveal">
+                <div class="card card-gold" style="text-align: center;">
+                    <div style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.3rem;">🫁</div>
+                    <div class="card-title">三吸一呼法</div>
+                    <div class="card-body">
+                        张嘴呼气清空<br />
+                        鼻吸满 → 口吐留一口气<br />
+                        = 深呼吸的变体训练
+                    </div>
+                    <div class="small-text" style="color: var(--accent-gold); margin-top: 0.3rem;">今晚就能试</div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.3rem;">☀️</div>
+                    <div class="card-title">向日法</div>
+                    <div class="card-body">
+                        面对初升太阳<br />
+                        口吸阳光如红色甘露<br />
+                        存想温暖之气周流全身
+                    </div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 0.3rem;">🌙</div>
+                    <div class="card-title">向月法</div>
+                    <div class="card-body">
+                        农历12-17日，月升时<br />
+                        意想月光如水流淌<br />
+                        洗去全身疲劳浊气
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">16</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 17 — THEORY: EYES & ORGANS
+         理论的温度：眼与五脏六腑
+         =========================================== -->
+    <section class="slide" data-slide="17">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">理论</span>
+            <h2 class="reveal">眼与五脏六腑</h2>
+            <p class="subtitle reveal">《灵枢》·《证治准绳》——一千年前的答案</p>
+            <div class="divider reveal"></div>
+
+            <div class="highlight-box reveal" style="border-left-color: var(--accent-gold);">
+                <p style="font-style: normal;"><strong style="color: var(--accent-gold);">「目者，五脏六腑之精也」</strong><span style="color: var(--text-secondary);"> ——《灵枢》</span></p>
+            </div>
+
+            <div class="card-grid-2 card-grid reveal" style="margin: clamp(0.3rem, 0.8vh, 0.5rem) 0;">
+                <div class="card" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="font-size: 1.5rem;">🫁</span>
+                    <div>
+                        <div style="font-family: var(--font-display); font-weight: 600; color: var(--accent-gold);">气之精 → 白眼</div>
+                        <div class="card-body">肺主气，气充则目明</div>
+                    </div>
+                </div>
+                <div class="card" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="font-size: 1.5rem;">🫀</span>
+                    <div>
+                        <div style="font-family: var(--font-display); font-weight: 600; color: var(--accent-gold);">血之精 → 络</div>
+                        <div class="card-body">心主血脉，目得血而能视</div>
+                    </div>
+                </div>
+                <div class="card" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="font-size: 1.5rem;">🫁</span>
+                    <div>
+                        <div style="font-family: var(--font-display); font-weight: 600; color: var(--accent-gold);">筋之精 → 黑眼</div>
+                        <div class="card-body">肝开窍于目，肝血养眼</div>
+                    </div>
+                </div>
+                <div class="card" style="display: flex; align-items: center; gap: 0.5rem;">
+                    <span style="font-size: 1.5rem;">🦴</span>
+                    <div>
+                        <div style="font-family: var(--font-display); font-weight: 600; color: var(--accent-gold);">骨之精 → 瞳子</div>
+                        <div class="card-body">肾藏精，精充则目明</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="highlight-box reveal" style="border-left-color: var(--accent-warm);">
+                <p>治眼不能只治眼——<br />你看电脑10小时眼睛酸，不是因为眼睛不行了，是因为肝血消耗过度了。</p>
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">17</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 18 — COMPARISON: TREATMENT APPROACHES
+         标本兼治
+         =========================================== -->
+    <section class="slide" data-slide="18">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">思辨</span>
+            <h2 class="reveal">标本兼治</h2>
+            <p class="subtitle reveal">眼保健的三种路径对比</p>
+            <div class="divider reveal"></div>
+
+            <div class="comparison-table reveal">
+                <div class="comparison-col">
+                    <div class="col-title" style="font-size: clamp(0.75rem, 1.2vw, 1rem);">👓 配镜</div>
+                    <div class="col-item"><span class="col-cross">✗</span> 不能恢复视力</div>
+                    <div class="col-item"><span class="col-cross">✗</span> 被动依赖</div>
+                    <div class="col-item"><span class="col-cross">✗</span> 度数只增不减</div>
+                </div>
+                <div class="comparison-col">
+                    <div class="col-title" style="font-size: clamp(0.75rem, 1.2vw, 1rem);">💉 药物/针灸</div>
+                    <div class="col-item"><span class="col-check">✓</span> 短期有效</div>
+                    <div class="col-item"><span class="col-cross">✗</span> 中断即反弹</div>
+                    <div class="col-item"><span class="col-cross">✗</span> 依赖外部干预</div>
+                </div>
+                <div class="comparison-col highlight">
+                    <div class="col-title" style="font-size: clamp(0.75rem, 1.2vw, 1rem); color: var(--accent-gold);">🧘 眸子还神功</div>
+                    <div class="col-item" style="color: var(--accent-green);">✓ 标本兼治</div>
+                    <div class="col-item" style="color: var(--accent-green);">✓ 自主自治</div>
+                    <div class="col-item" style="color: var(--accent-green);">✓ 远期疗效稳定</div>
+                </div>
+            </div>
+
+            <div class="highlight-box reveal">
+                <p>不是说手术不好——手术有不可替代的价值。<br />
+                但这个差异在于：你是选择被治疗，还是选择主动修复。<br />
+                「自养·自练·自治」——这三个词是全书的灵魂。</p>
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">18</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 19 — CLINICAL DATA (EMOTIONAL PEAK)
+         数据说话
+         =========================================== -->
+    <section class="slide slide-data" data-slide="19">
+        <div class="slide-content" style="position: relative; z-index: 2; align-items: center; text-align: center;">
+            <span class="section-tag reveal">实证</span>
+            <h2 class="reveal" style="margin-bottom: clamp(0.2rem, 0.5vh, 0.3rem);">数据说话</h2>
+            <div class="divider reveal" style="margin-left: auto; margin-right: auto;"></div>
+
+            <div class="data-pair reveal-scale" style="margin: clamp(0.5rem, 1.5vh, 1.5rem) 0;">
+                <div class="data-item">
+                    <span class="stat-number" style="font-size: clamp(2.5rem, 8vw, 6rem);">100%</span>
+                    <span class="stat-label">1986 · 107例总有效率</span>
+                    <span class="small-text" style="display: block; margin-top: 0.2rem;">214只眼 · 平均提高0.396</span>
+                </div>
+                <div style="font-size: clamp(1.5rem, 3vw, 2.5rem); color: var(--text-muted);">|</div>
+                <div class="data-item">
+                    <span class="stat-number" style="font-size: clamp(2.5rem, 8vw, 6rem); color: var(--accent-terracotta);">99%</span>
+                    <span class="stat-label">1987 · 148例总有效率</span>
+                    <span class="small-text" style="display: block; margin-top: 0.2rem;">296只眼 · 平均提高0.31</span>
+                </div>
+            </div>
+
+            <div class="card card-gold reveal" style="display: inline-block; padding: clamp(0.5rem, 1.2vw, 0.8rem) clamp(1rem, 2.5vw, 2rem); max-width: min(90vw, 600px);">
+                <div style="font-family: var(--font-display); font-size: clamp(0.9rem, 1.5vw, 1.2rem); color: var(--text-secondary);">
+                    最高视力回升：从 0.2 恢复到 1.1 · 从 0.1 恢复到 1.9
+                </div>
+            </div>
+
+            <div class="small-text reveal" style="margin-top: clamp(0.3rem, 0.8vh, 0.5rem); color: var(--text-muted);">
+                所有视力资料均由正式医疗单位检查并出具证明
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">19</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 20 — REAL STORIES
+         他们真的恢复了视力
+         =========================================== -->
+    <section class="slide" data-slide="20">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">故事</span>
+            <h2 class="reveal">他们真的恢复了视力</h2>
+            <p class="subtitle reveal">数据背后是一个个具体的人</p>
+            <div class="divider reveal"></div>
+
+            <div class="card-grid card-grid-2 reveal" style="margin: clamp(0.3rem, 0.8vh, 0.5rem) 0;">
+                <div class="case-card">
+                    <div class="case-title">10岁女童</div>
+                    <div class="case-detail">
+                        功前视力：左0.3 / 右0.4<br />
+                        练功15天后 → 双眼1.5
+                    </div>
+                    <div class="case-result">15天 · 从模糊到清晰</div>
+                </div>
+                <div class="case-card">
+                    <div class="case-title">38岁驾驶员</div>
+                    <div class="case-detail">
+                        700度高度近视 · 0.1以下<br />
+                        练功10天视力开始恢复 → 回升到0.3
+                    </div>
+                    <div class="case-result">大夫说「不可思议」</div>
+                </div>
+                <div class="case-card">
+                    <div class="case-title">18岁女性</div>
+                    <div class="case-detail">
+                        功前视力0.5<br />
+                        练功20天提高到1.5
+                    </div>
+                    <div class="case-result">对气功认识根本转变</div>
+                </div>
+                <div class="case-card">
+                    <div class="case-title">教师（早期白内障）</div>
+                    <div class="case-detail">
+                        练功3天全身麻、热、胀感<br />
+                        眼病得到有效控制
+                    </div>
+                    <div class="case-result">从此对气功产生浓厚兴趣</div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">20</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 21 — SUMMARY
+         这本80页的书教会我们什么？
+         =========================================== -->
+    <section class="slide" data-slide="21">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">总结</span>
+            <h2 class="reveal">这本80页的书教会我们什么？</h2>
+            <p class="subtitle reveal">五个特点 + 三个局限 = 完整的评价</p>
+            <div class="divider reveal"></div>
+
+            <div class="flex-row reveal" style="gap: clamp(0.5rem, 1.5vw, 1.5rem);">
+                <div style="flex: 3;">
+                    <div class="card" style="margin-bottom: 0.3rem; padding: clamp(0.3rem, 0.8vw, 0.6rem) clamp(0.5rem, 1.2vw, 1rem);">
+                        <span style="font-weight: 600; color: var(--accent-gold);">特点一</span>
+                        <span class="card-body" style="margin-left: 0.5rem;">动静相兼，体系完整——从练气到施治到收功的闭环</span>
+                    </div>
+                    <div class="card" style="margin-bottom: 0.3rem; padding: clamp(0.3rem, 0.8vw, 0.6rem) clamp(0.5rem, 1.2vw, 1rem);">
+                        <span style="font-weight: 600; color: var(--accent-gold);">特点二</span>
+                        <span class="card-body" style="margin-left: 0.5rem;">自我矫治，安全可靠——无需依赖外部设备</span>
+                    </div>
+                    <div class="card" style="margin-bottom: 0.3rem; padding: clamp(0.3rem, 0.8vw, 0.6rem) clamp(0.5rem, 1.2vw, 1rem);">
+                        <span style="font-weight: 600; color: var(--accent-gold);">特点三</span>
+                        <span class="card-body" style="margin-left: 0.5rem;">整体调节，标本兼治——治眼不只治眼</span>
+                    </div>
+                    <div class="card" style="margin-bottom: 0.3rem; padding: clamp(0.3rem, 0.8vw, 0.6rem) clamp(0.5rem, 1.2vw, 1rem);">
+                        <span style="font-weight: 600; color: var(--accent-gold);">特点四</span>
+                        <span class="card-body" style="margin-left: 0.5rem;">三调合一——调身、调心、调息的技术体系</span>
+                    </div>
+                    <div class="card" style="margin-bottom: 0.3rem; padding: clamp(0.3rem, 0.8vw, 0.6rem) clamp(0.5rem, 1.2vw, 1rem);">
+                        <span style="font-weight: 600; color: var(--accent-gold);">特点五</span>
+                        <span class="card-body" style="margin-left: 0.5rem;">以《灵枢》《证治准绳》为理论根基</span>
+                    </div>
+                </div>
+                <div style="flex: 2;">
+                    <div class="card" style="border-color: rgba(201, 168, 76, 0.1); background: rgba(201, 168, 76, 0.03); height: 100%;">
+                        <div style="font-family: var(--font-display); font-weight: 600; color: var(--text-muted); margin-bottom: 0.3rem;">局限</div>
+                        <div class="card-body" style="font-size: clamp(0.6rem, 0.9vw, 0.75rem); line-height: 1.6;">
+                            • 「外气」物质基础未完全验证<br />
+                            • 部分理论推测性质较强<br />
+                            • 缺乏双盲对照（时代使然）
+                        </div>
+                        <div class="small-text" style="color: var(--accent-gold); margin-top: 0.3rem;">
+                            瑕不掩瑜
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">21</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 22 — CONTEMPORARY INSIGHTS
+         如果……这套方法活到今天
+         =========================================== -->
+    <section class="slide" data-slide="22">
+        <div class="slide-content" style="position: relative; z-index: 2;">
+            <span class="section-tag reveal">启示</span>
+            <h2 class="reveal">如果……这套方法活到今天</h2>
+            <p class="subtitle reveal">对当代视力保健的四个启示</p>
+            <div class="divider reveal"></div>
+
+            <div class="card-grid card-grid-2 reveal" style="margin: clamp(0.3rem, 1vh, 0.75rem) 0;">
+                <div class="card" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 600; color: var(--accent-gold); margin-bottom: 0.2rem;">01</div>
+                    <div class="card-title">整体调节 > 外部干预</div>
+                    <div class="card-body">视力不能只靠配镜，必须从整体健康入手</div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 600; color: var(--accent-gold); margin-bottom: 0.2rem;">02</div>
+                    <div class="card-title">自养自治 > 被动治疗</div>
+                    <div class="card-body">培养自我保健意识和能力，而非依赖医生</div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 600; color: var(--accent-gold); margin-bottom: 0.2rem;">03</div>
+                    <div class="card-title">传统智慧的科学转化</div>
+                    <div class="card-body">气功等方法值得在现代医学框架下验证转化</div>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="font-family: var(--font-display); font-size: clamp(1.5rem, 3vw, 2.5rem); font-weight: 600; color: var(--accent-gold); margin-bottom: 0.2rem;">04</div>
+                    <div class="card-title">预防为主，治疗为辅</div>
+                    <div class="card-body">这个观点30年前就写在这本书里了</div>
+                </div>
+            </div>
+
+            <div class="highlight-box reveal">
+                <p>所以这不是一场怀旧分享。在1989年，两位体育老师就已经找到了一条我们今天可能需要的路。</p>
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">22</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         SLIDE 23 — ENDING
+         今晚，你可以做的一件事
+         =========================================== -->
+    <section class="slide slide-ending" data-slide="23">
+        <div class="slide-content" style="position: relative; z-index: 2; justify-content: center; align-items: center; text-align: center;">
+            <div class="ink-circle" style="
+                width: min(60vw, 500px);
+                height: min(60vw, 500px);
+                background: radial-gradient(circle, rgba(212, 165, 116, 0.06) 0%, transparent 70%);
+                position: absolute;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                pointer-events: none;
+            "></div>
+
+            <span class="section-tag reveal" style="position: relative;">行动</span>
+            <h2 class="reveal" style="position: relative; margin-bottom: clamp(0.5rem, 1.5vh, 1rem);">今晚，你可以做的一件事</h2>
+
+            <div class="ending-quote reveal-scale" style="position: relative;">
+                「放下手机，闭上眼睛——<br />只是三分钟。」
+            </div>
+
+            <div class="divider reveal" style="margin: clamp(0.75rem, 2vh, 1.5rem) auto;"></div>
+
+            <div class="card card-gold reveal" style="position: relative; display: inline-block; max-width: min(85vw, 500px); text-align: left;">
+                <div class="card-title" style="text-align: center;">今晚睡前试试</div>
+                <div class="card-body" style="line-height: 1.8; text-align: center;">
+                    ① 搓热双手，轻抚双眼<br />
+                    ② 做三次深呼吸（三吸一呼法）<br />
+                    ③ 闭眼意守6秒（陷闭）<br />
+                    ④ 问自己——
+                </div>
+            </div>
+
+            <div class="ending-quote reveal" style="position: relative; font-size: clamp(1rem, 2vw, 1.5rem); color: var(--accent-warm); margin-top: clamp(0.5rem, 1.5vh, 1rem);">
+                「你的眼睛，是不是太久没有被这样善待过？」
+            </div>
+
+            <div class="small-text reveal" style="position: relative; margin-top: clamp(0.5rem, 1.5vh, 1rem); color: var(--text-muted);">
+                谢谢聆听 · 《眸子还神功》阅读研究报告
+            </div>
+        </div>
+        <div class="slide-number"><span class="current">23</span> / 23</div>
+    </section>
+
+    <!-- ===========================================
+         JAVASCRIPT: PRESENTATION CONTROLLER
+         =========================================== -->
+    <script>
+        (function() {
+            'use strict';
+
+            /* ===========================================
+               SLIDE PRESENTATION CONTROLLER
+               =========================================== */
+            class SlidePresentation {
+                constructor() {
+                    this.slides = document.querySelectorAll('.slide');
+                    this.currentSlide = 0;
+                    this.isScrolling = false;
+
+                    this.setupIntersectionObserver();
+                    this.setupKeyboardNav();
+                    this.setupTouchNav();
+                    this.setupWheelNav();
+                    this.setupProgressBar();
+                    this.setupNavDots();
+                    this.setupSlideNumbers();
+                }
+
+                /* --- Update current slide index --- */
+                getActiveSlideIndex() {
+                    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                    let closest = 0;
+                    let closestDist = Infinity;
+
+                    this.slides.forEach((slide, i) => {
+                        const rect = slide.getBoundingClientRect();
+                        // Use the slide's position relative to viewport center
+                        const dist = Math.abs(rect.top);
+                        if (dist < closestDist) {
+                            closestDist = dist;
+                            closest = i;
+                        }
+                    });
+
+                    return closest;
+                }
+
+                /* ===========================================
+                   INTERSECTION OBSERVER
+                   Add .visible class when slides enter viewport
+                   =========================================== */
+                setupIntersectionObserver() {
+                    const options = {
+                        threshold: 0.3,
+                        rootMargin: '0px'
+                    };
+
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                entry.target.classList.add('visible');
+
+                                // Update progress and dots
+                                const index = Array.from(this.slides).indexOf(entry.target);
+                                if (index >= 0) {
+                                    this.currentSlide = index;
+                                    this.updateProgressBar();
+                                    this.updateNavDots();
+                                    this.updateSlideNumbers();
+                                }
+                            }
+                        });
+                    }, options);
+
+                    this.slides.forEach(slide => observer.observe(slide));
+
+                    // Also mark first slide visible initially
+                    if (this.slides.length > 0) {
+                        // Check if any slide is already visible
+                        let anyVisible = false;
+                        this.slides.forEach(s => {
+                            if (s.classList.contains('visible')) anyVisible = true;
+                        });
+                        if (!anyVisible) {
+                            this.slides[0].classList.add('visible');
+                        }
+                    }
+                }
+
+                /* ===========================================
+                   KEYBOARD NAVIGATION
+                   Arrow keys, Space, Page Up/Down
+                   =========================================== */
+                setupKeyboardNav() {
+                    document.addEventListener('keydown', (e) => {
+                        const tag = e.target.tagName;
+                        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+                        const current = this.getActiveSlideIndex();
+
+                        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+                            e.preventDefault();
+                            if (current < this.slides.length - 1) {
+                                this.goToSlide(current + 1);
+                            }
+                        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+                            e.preventDefault();
+                            if (current > 0) {
+                                this.goToSlide(current - 1);
+                            }
+                        } else if (e.key === 'Home') {
+                            e.preventDefault();
+                            this.goToSlide(0);
+                        } else if (e.key === 'End') {
+                            e.preventDefault();
+                            this.goToSlide(this.slides.length - 1);
+                        }
+                    });
+                }
+
+                /* ===========================================
+                   TOCH / SWIPE NAVIGATION
+                   =========================================== */
+                setupTouchNav() {
+                    let touchStartY = 0;
+                    let touchStartX = 0;
+                    let touchHandled = false;
+
+                    document.addEventListener('touchstart', (e) => {
+                        touchStartY = e.touches[0].clientY;
+                        touchStartX = e.touches[0].clientX;
+                        touchHandled = false;
+                    }, { passive: true });
+
+                    document.addEventListener('touchmove', (e) => {
+                        if (touchHandled) return;
+                        const deltaY = e.touches[0].clientY - touchStartY;
+                        const deltaX = e.touches[0].clientX - touchStartX;
+                        const current = this.getActiveSlideIndex();
+
+                        // Only handle if swipe is more vertical than horizontal (for scroll snap)
+                        if (Math.abs(deltaY) > Math.abs(deltaX) && Math.abs(deltaY) > 50) {
+                            touchHandled = true;
+                            if (deltaY < 0 && current < this.slides.length - 1) {
+                                this.goToSlide(current + 1);
+                            } else if (deltaY > 0 && current > 0) {
+                                this.goToSlide(current - 1);
+                            }
+                        }
+                    }, { passive: true });
+                }
+
+                /* ===========================================
+                   MOUSE WHEEL NAVIGATION
+                   (Scroll already handled by CSS scroll-snap;
+                    this updates indicators after scroll)
+                   =========================================== */
+                setupWheelNav() {
+                    let ticking = false;
+                    document.addEventListener('scroll', () => {
+                        if (!ticking) {
+                            window.requestAnimationFrame(() => {
+                                const idx = this.getActiveSlideIndex();
+                                if (idx !== this.currentSlide) {
+                                    this.currentSlide = idx;
+                                    this.updateProgressBar();
+                                    this.updateNavDots();
+                                    this.updateSlideNumbers();
+                                }
+                                ticking = false;
+                            });
+                            ticking = true;
+                        }
+                    }, { passive: true });
+                }
+
+                /* ===========================================
+                   PROGRESS BAR
+                   =========================================== */
+                setupProgressBar() {
+                    this.progressBar = document.getElementById('progressBar');
+                    this.updateProgressBar();
+                }
+
+                updateProgressBar() {
+                    if (!this.progressBar) return;
+                    const progress = ((this.currentSlide + 1) / this.slides.length) * 100;
+                    this.progressBar.style.width = progress + '%';
+                }
+
+                /* ===========================================
+                   NAVIGATION DOTS
+                   =========================================== */
+                setupNavDots() {
+                    this.navDotsContainer = document.getElementById('navDots');
+                    // Clear before building (prevents duplicates on re-open)
+                    this.navDotsContainer.innerHTML = '';
+
+                    this.slides.forEach((slide, i) => {
+                        const dot = document.createElement('button');
+                        dot.className = 'nav-dot';
+                        dot.setAttribute('aria-label', `转到第 ${i + 1} 页`);
+                        dot.addEventListener('click', () => {
+                            this.goToSlide(i);
+                        });
+                        this.navDotsContainer.appendChild(dot);
+                    });
+
+                    this.updateNavDots();
+                }
+
+                updateNavDots() {
+                    const dots = this.navDotsContainer.querySelectorAll('.nav-dot');
+                    dots.forEach((dot, i) => {
+                        dot.classList.toggle('active', i === this.currentSlide);
+                    });
+                }
+
+                /* ===========================================
+                   SLIDE NUMBERS
+                   =========================================== */
+                setupSlideNumbers() {
+                    this.slideNumbers = document.querySelectorAll('.slide-number .current');
+                    this.updateSlideNumbers();
+                }
+
+                updateSlideNumbers() {
+                    const nums = document.querySelectorAll('.slide-number .current');
+                    nums.forEach((el, i) => {
+                        el.textContent = String(this.currentSlide + 1).padStart(2, '0');
+                    });
+                }
+
+                /* ===========================================
+                   GO TO SLIDE
+                   =========================================== */
+                goToSlide(index) {
+                    if (index < 0 || index >= this.slides.length) return;
+                    this.currentSlide = index;
+                    this.slides[index].scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+                    // Also ensure the slide gets visible class
+                    this.slides[index].classList.add('visible');
+                }
+            }
+
+            /* ===========================================
+               INITIALIZE
+               =========================================== */
+            // Wait for DOM + fonts to load before initializing
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', () => {
+                    new SlidePresentation();
+                });
+            } else {
+                new SlidePresentation();
+            }
+
+            // Also ensure first slide is visible after fonts load
+            document.fonts.ready.then(() => {
+                const firstSlide = document.querySelector('.slide');
+                if (firstSlide && !firstSlide.classList.contains('visible')) {
+                    firstSlide.classList.add('visible');
+                }
+            });
+
+        })();
+    </script>
+
+</body>
+</html>
